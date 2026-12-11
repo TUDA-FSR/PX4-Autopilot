@@ -22,6 +22,9 @@ param set-default SENS_EN_ARSPDSIM 1
 param set-default FD_ACT_EN 0
 param set-default FD_ACT_MOT_TOUT 500
 param set-default FD_ESCS_EN 0
+# SITL: im Flug geschaetzten Accel-Bias nicht nach der Landung in CAL_ACC*_OFF uebernehmen,
+# sonst schaukeln sich die Kalibrierwerte ueber mehrere Simulationsfluege auf.
+param set-default SENS_IMU_AUTOCAL 0
 param set-default COM_PREARM_MODE 0
 param set-default COM_RC_IN_MODE 1
 
