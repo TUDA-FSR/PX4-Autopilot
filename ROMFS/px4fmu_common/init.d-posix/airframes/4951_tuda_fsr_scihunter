@@ -1,0 +1,180 @@
+#!/bin/sh
+#
+# @name TUDa SciHunter 2.0 
+#
+# @type Standard VTOL
+#
+# @maintainer UAS Team FSR-TUDa <uas@fsr.tu-darmstadt.de>
+#
+# Werte an den realen SciHunter angeglichen (Parameterdatei sci_hunter_10_12_26.params,
+# PX4 1.17.0, Stand 10.12.2026). SITL-spezifische Abweichungen sind unten kommentiert.
+#
+
+. ${R}etc/init.d/rc.vtol_defaults
+
+PX4_SIMULATOR=${PX4_SIMULATOR:=gz}
+PX4_GZ_WORLD=${PX4_GZ_WORLD:=default}
+PX4_SIM_MODEL=${PX4_SIM_MODEL:=scihunter}
+
+param set-default SIM_GZ_EN 1
+param set-default SENS_EN_ARSPDSIM 1
+# Real: FD_ACT_EN 1, FD_ESCS_EN 1, FD_ACT_MOT_TOUT 100. In SITL deaktiviert, da keine ESC-Telemetrie.
+param set-default FD_ACT_EN 0
+param set-default FD_ACT_MOT_TOUT 500
+param set-default FD_ESCS_EN 0
+# SITL: im Flug geschaetzten Accel-Bias nicht nach der Landung in CAL_ACC*_OFF uebernehmen,
+# sonst schaukeln sich die Kalibrierwerte ueber mehrere Simulationsfluege auf.
+param set-default SENS_IMU_AUTOCAL 0
+param set-default COM_PREARM_MODE 0
+param set-default COM_RC_IN_MODE 1
+
+# Aktuatorgeometrie (FRD relativ zum Schwerpunkt). Positionen aus realer Parameterdatei,
+# Hubrotoren abweichend davon wie im Gazebo-Modell um 10 Grad nach außen geneigt.
+param set-default CA_AIRFRAME 2
+param set-default CA_ROTOR_COUNT 5
+param set-default CA_ROTOR0_PX 0.37
+param set-default CA_ROTOR0_PY 0.32
+param set-default CA_ROTOR0_PZ 0
+param set-default CA_ROTOR0_KM 0.05
+param set-default CA_ROTOR0_AX 0
+param set-default CA_ROTOR0_AY 0.1736
+param set-default CA_ROTOR0_AZ -0.9848
+param set-default CA_ROTOR1_PX -0.42
+param set-default CA_ROTOR1_PY -0.32
+param set-default CA_ROTOR1_PZ 0
+param set-default CA_ROTOR1_KM 0.05
+param set-default CA_ROTOR1_AX 0
+param set-default CA_ROTOR1_AY -0.1736
+param set-default CA_ROTOR1_AZ -0.9848
+param set-default CA_ROTOR2_PX 0.37
+param set-default CA_ROTOR2_PY -0.32
+param set-default CA_ROTOR2_PZ 0
+param set-default CA_ROTOR2_KM -0.05
+param set-default CA_ROTOR2_AX 0
+param set-default CA_ROTOR2_AY -0.1736
+param set-default CA_ROTOR2_AZ -0.9848
+param set-default CA_ROTOR3_PX -0.42
+param set-default CA_ROTOR3_PY 0.32
+param set-default CA_ROTOR3_PZ 0
+param set-default CA_ROTOR3_KM -0.05
+param set-default CA_ROTOR3_AX 0
+param set-default CA_ROTOR3_AY 0.1736
+param set-default CA_ROTOR3_AZ -0.9848
+param set-default CA_ROTOR4_AX 1
+param set-default CA_ROTOR4_AY 0
+param set-default CA_ROTOR4_AZ 0
+param set-default CA_ROTOR4_PX -0.28
+param set-default CA_ROTOR4_PY 0
+param set-default CA_ROTOR4_PZ 0
+param set-default CA_ROTOR4_KM 0.05
+
+# Motor-Ausgänge: Ausgang [0,1] -> Drehzahl [MIN, MAX] in rad/s
+param set-default SIM_GZ_EC_FUNC1 101
+param set-default SIM_GZ_EC_MIN1 10
+param set-default SIM_GZ_EC_MAX1 855
+param set-default SIM_GZ_EC_FUNC2 102
+param set-default SIM_GZ_EC_MIN2 10
+param set-default SIM_GZ_EC_MAX2 855
+param set-default SIM_GZ_EC_FUNC3 103
+param set-default SIM_GZ_EC_MIN3 10
+param set-default SIM_GZ_EC_MAX3 855
+param set-default SIM_GZ_EC_FUNC4 104
+param set-default SIM_GZ_EC_MIN4 10
+param set-default SIM_GZ_EC_MAX4 855
+param set-default SIM_GZ_EC_FUNC5 105
+param set-default SIM_GZ_EC_MIN5 0
+param set-default SIM_GZ_EC_MAX5 994
+
+# Ruder: 0 Querruder links, 1 Querruder rechts, 2 Höhenruder, 3 Seitenruder links, 4 Seitenruder rechts
+param set-default CA_SV_CS_COUNT 5
+param set-default SIM_GZ_SV_FUNC1 201
+param set-default CA_SV_CS0_TYPE 1
+param set-default CA_SV_CS0_TRQ_R -0.5
+param set-default SIM_GZ_SV_FUNC2 202
+param set-default CA_SV_CS1_TYPE 2
+param set-default CA_SV_CS1_TRQ_R 0.5
+param set-default SIM_GZ_SV_FUNC3 203
+param set-default CA_SV_CS2_TYPE 3
+param set-default CA_SV_CS2_TRQ_P 1
+param set-default SIM_GZ_SV_FUNC4 204
+param set-default CA_SV_CS3_TYPE 4
+param set-default CA_SV_CS3_TRQ_Y 1
+param set-default SIM_GZ_SV_FUNC5 205
+param set-default CA_SV_CS4_TYPE 4
+param set-default CA_SV_CS4_TRQ_Y 1
+
+# VTOL-Grundeinstellungen
+param set-default VT_TYPE 2
+param set-default VT_FWD_THRUST_EN 0
+param set-default VT_PITCH_MIN -5
+param set-default VT_F_TRANS_THR 1
+
+# Flugleistungsgrenzen aus realer Parameterdatei.
+param set-default FW_AIRSPD_STALL 11
+param set-default FW_AIRSPD_MIN 13
+param set-default FW_AIRSPD_TRIM 15
+param set-default FW_AIRSPD_MAX 22
+param set-default FW_R_LIM 40
+param set-default FW_T_CLMB_MAX 5
+param set-default FW_T_SINK_MAX 5
+param set-default MPC_XY_VEL_MAX 8
+param set-default MPC_ACC_HOR_MAX 2
+param set-default VT_ARSP_TRANS 18
+param set-default VT_ARSP_BLEND 14
+param set-default VT_F_TRANS_DUR 5
+param set-default FW_THR_TRIM 0.43
+param set-default FW_THR_MAX 1
+param set-default MPC_THR_HOVER 0.68
+param set-default MIS_TAKEOFF_ALT 20
+
+# Regler-Parameter aus realer Parameterdatei (nur Werte, die vom PX4-/VTOL-Default abweichen).
+# Nicht übernommen: MC_AT_EN 1, FW_AT_MAN_AUX 1 (Autotune-Freigabe, in SITL nicht benötigt).
+# Multicopter-Lageregler (real, vermutlich per Autotune ermittelt)
+param set-default MC_ROLL_P 4.03059
+param set-default MC_PITCH_P 4.46295
+param set-default MC_YAW_P 4.54487
+param set-default MC_ROLLRATE_P 0.236921
+param set-default MC_ROLLRATE_I 0.328495
+param set-default MC_ROLLRATE_D 0.00204317
+param set-default MC_PITCHRATE_P 0.213968
+param set-default MC_PITCHRATE_I 0.296168
+param set-default MC_PITCHRATE_D 0.00350219
+param set-default MC_YAWRATE_P 0.210111
+param set-default MC_YAWRATE_I 0.222549
+param set-default MC_YAWRATE_D 0.00242117
+# Multicopter-Positionsregler / Gierverhalten
+param set-default MPC_MAN_Y_MAX 60
+param set-default MPC_MAN_Y_TAU 0.2
+param set-default MPC_YAWRAUTO_MAX 40
+param set-default MPC_YAWRAUTO_ACC 15
+# Starrflügel-Lageregler (real, vermutlich per Autotune ermittelt)
+param set-default FW_R_TC 0.446913
+param set-default FW_P_TC 1
+param set-default FW_RR_P 0.113849
+param set-default FW_RR_I 0.121119
+param set-default FW_RR_FF 0.312921
+param set-default FW_PR_P 0.066661
+param set-default FW_PR_I 0.115953
+param set-default FW_PR_FF 1.63085
+param set-default FW_MAN_R_MAX 55
+param set-default FW_MAN_P_MAX 45
+param set-default FW_GPSF_R 30
+# VTOL-Transition und Quad-Chute
+param set-default VT_TRANS_TIMEOUT 10
+param set-default VT_F_TR_OL_TM 10
+param set-default VT_FW_MIN_ALT 10
+param set-default VT_FW_QC_P 50
+param set-default VT_FW_QC_R 65
+param set-default VT_QC_T_ALT_LOSS 5
+
+# Servo-Winkel in Grad, passend zum mechanischen SDF-Limit von 0.44 rad.
+param set-default SIM_GZ_SV_MINA1 -25
+param set-default SIM_GZ_SV_MAXA1 25
+param set-default SIM_GZ_SV_MINA2 -25
+param set-default SIM_GZ_SV_MAXA2 25
+param set-default SIM_GZ_SV_MINA3 -25
+param set-default SIM_GZ_SV_MAXA3 25
+param set-default SIM_GZ_SV_MINA4 -25
+param set-default SIM_GZ_SV_MAXA4 25
+param set-default SIM_GZ_SV_MINA5 -25
+param set-default SIM_GZ_SV_MAXA5 25
