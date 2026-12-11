@@ -114,7 +114,7 @@ param set-default FW_AIRSPD_STALL 11
 param set-default FW_AIRSPD_MIN 13
 param set-default FW_AIRSPD_TRIM 15
 param set-default FW_AIRSPD_MAX 22
-param set-default FW_R_LIM 50
+param set-default FW_R_LIM 40
 param set-default FW_T_CLMB_MAX 5
 param set-default FW_T_SINK_MAX 5
 param set-default MPC_XY_VEL_MAX 8
@@ -122,9 +122,9 @@ param set-default MPC_ACC_HOR_MAX 2
 param set-default VT_ARSP_TRANS 18
 param set-default VT_ARSP_BLEND 14
 param set-default VT_F_TRANS_DUR 5
-param set-default FW_THR_TRIM 0.5
+param set-default FW_THR_TRIM 0.43
 param set-default FW_THR_MAX 1
-param set-default MPC_THR_HOVER 0.5
+param set-default MPC_THR_HOVER 0.68
 param set-default MIS_TAKEOFF_ALT 20
 
 # Regler-Parameter aus realer Parameterdatei (nur Werte, die vom PX4-/VTOL-Default abweichen).
