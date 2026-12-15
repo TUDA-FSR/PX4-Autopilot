@@ -1,4 +1,27 @@
-# Contributing to PX4-Autopilot
+# TUDA-FSR · PX4 v1.18.0 · Flugbetrieb
+
+**`v1.18.0` ist der Release-Branch für den Flugbetrieb.** Für Entwicklung,
+Simulation und Pull Requests nutzt ihr [`v1.18.0-dev`](https://github.com/TUDA-FSR/PX4-Autopilot/blob/v1.18.0-dev/CONTRIBUTING.md).
+
+## Wie Änderungen in den Release-Branch kommen
+
+Ein Merge nach `v1.18.0-dev` ist noch keine Freigabe für den Flugbetrieb.
+Nur die Repository-Owner entscheiden, welche Features und Fehlerkorrekturen
+ausreichend getestet sind.
+
+1. Die Owner prüfen die im Entwicklungs-PR dokumentierten Tests und Ergebnisse.
+2. Sie wählen die freigegebenen Commits aus und prüfen, ob diese weitere Änderungen voraussetzen.
+3. Sie übernehmen die ausgewählten Commits per Cherry-Pick nach `v1.18.0`.
+   Mit `git cherry-pick -x <commit>` bleibt der ursprüngliche Commit nachvollziehbar.
+
+Der Entwicklungsbranch wird nie als Ganzes in diesen Branch gemergt.
+
+---
+
+# Beiträge zum offiziellen PX4-Projekt
+
+Die folgenden Hinweise zu Forks und zum Branch `main` gelten für Beiträge an
+[`PX4/PX4-Autopilot`](https://github.com/PX4/PX4-Autopilot). Für TUDA-FSR gilt der oben beschriebene Ablauf.
 
 We follow the [GitHub flow](https://guides.github.com/introduction/flow/) development model.
 
