@@ -1,4 +1,40 @@
-# Contributing to PX4-Autopilot
+# TUDA-FSR · PX4 v1.18.0 · Entwicklung und Simulation
+
+**`v1.18.0-dev` ist der gemeinsame Branch für Entwicklung, Integration und Simulation.**
+Für den Flugbetrieb verwendet ihr den [Release-Branch `v1.18.0`](https://github.com/TUDA-FSR/PX4-Autopilot/blob/v1.18.0/CONTRIBUTING.md).
+
+## Vom eigenen Branch zum Pull Request
+
+1. **Erstellt für jede Änderung einen eigenen Branch** vom aktuellen Stand von
+   `origin/v1.18.0-dev`. Verwendet `feat/<target>-<kurzbeschreibung>` für Features
+   oder `fix/<target>-<kurzbeschreibung>` für Fehlerkorrekturen.
+   Als `target` gebt ihr das betroffene Modul oder System an.
+
+   ```bash
+   git fetch origin
+   git switch --no-track -c feat/msp-osd-displayport origin/v1.18.0-dev
+   ```
+
+2. **Testet eure Änderung** vor dem PR, zum Beispiel in der Simulation.
+   Haltet fest, wie sich der Test wiederholen lässt, welches Ergebnis ihr
+   erwartet habt und was tatsächlich passiert ist.
+
+3. **Pusht euren Branch** nach dem Commit mit `git push -u origin HEAD`.
+   Öffnet im Repository `TUDA-FSR/PX4-Autopilot` einen Pull Request mit
+   **`v1.18.0-dev` als Ziel (base)** und eurem Branch als Quelle (compare).
+   Beschreibt die Änderung, die Testergebnisse und bekannte Einschränkungen.
+
+Nach dem Merge steht die Änderung allen für gemeinsame Simulationen zur Verfügung.
+Eine Freigabe für den Flugbetrieb erfolgt separat. Die Repository-Owner wählen
+ausreichend getestete Änderungen aus und übernehmen sie einzeln per Cherry-Pick
+nach `v1.18.0`.
+
+---
+
+# Beiträge zum offiziellen PX4-Projekt
+
+Die folgenden Hinweise zu Forks und zum Branch `main` gelten für Beiträge an
+[`PX4/PX4-Autopilot`](https://github.com/PX4/PX4-Autopilot). Für TUDA-FSR gilt der oben beschriebene Ablauf.
 
 We follow the [GitHub flow](https://guides.github.com/introduction/flow/) development model.
 
