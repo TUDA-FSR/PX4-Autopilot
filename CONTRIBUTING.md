@@ -16,6 +16,9 @@ ausreichend getestet sind.
 
 Der Entwicklungsbranch wird nie als Ganzes in diesen Branch gemergt.
 
+Falls beim Öffnen des PRs die passende Vorlage fehlt, kopiert die
+[PR-Vorlage für diesen Branch](.github/PULL_REQUEST_TEMPLATE.md) in die Beschreibung.
+
 ---
 
 # Beiträge zum offiziellen PX4-Projekt
