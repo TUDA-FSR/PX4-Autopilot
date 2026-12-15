@@ -29,6 +29,9 @@ Eine Freigabe für den Flugbetrieb erfolgt separat. Die Repository-Owner wählen
 ausreichend getestete Änderungen aus und übernehmen sie einzeln per Cherry-Pick
 nach `v1.18.0`.
 
+Falls beim Öffnen des PRs die passende Vorlage fehlt, kopiert die
+[PR-Vorlage für diesen Branch](.github/PULL_REQUEST_TEMPLATE.md) in die Beschreibung.
+
 ---
 
 # Beiträge zum offiziellen PX4-Projekt
