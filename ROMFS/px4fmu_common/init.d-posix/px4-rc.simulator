@@ -1,6 +1,14 @@
 #!/bin/sh
 # shellcheck disable=SC2154
 
+# Default SITL origin at TU Darmstadt, Lichtwiese (degrees, metres AMSL).
+# Leave explicit overrides and each simulator's validation intact.
+if [ -z "${PX4_HOME_LAT}${PX4_HOME_LON}${PX4_HOME_ALT}" ]; then
+    PX4_HOME_LAT=49.85891372863156
+    PX4_HOME_LON=8.687151706687674
+    PX4_HOME_ALT=180
+fi
+
 # Most mavlink simulator models provide IMU data at 250 Hz. X-Plane airframes
 # set their own bridge cadence in the airframe file.
 if [ "$PX4_SIMULATOR" != "xplane" ]; then
